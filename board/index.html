@@ -28,6 +28,8 @@ button,.btn{font:inherit;font-weight:800;border:0;border-radius:999px;min-height
 ul{list-style:none;margin:0;padding:0}
 li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:8px}
 li .top{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft)}
+button.del{min-height:30px;padding:0 12px;font-size:13px;font-weight:700;background:var(--pale);color:#d4483b;border:1px solid var(--line);margin-left:6px}
+button.del.sure{background:#d4483b;color:#fff;border-color:#d4483b}
 li .title{font-weight:700;margin-top:2px}
 li .title .lock{color:var(--soft);font-weight:600}
 li dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0 0;font-size:15px}
@@ -67,7 +69,7 @@ function render(j){
  const it=j.items||[];$('cnt').textContent='신청 '+it.length+'건';
  msg.textContent=it.length?'':'아직 신청이 없어요.';
  list.innerHTML=it.map(x=>j.admin?
-  `<li><div class="top"><span>${esc(x.t)}</span><span>${esc(x.page)}</span></div>
+  `<li><div class="top"><span>${esc(x.t)}</span><span>${esc(x.page)}${x.row?` <button class="del" type="button" data-row="${esc(x.row)}" data-key="${esc(x.key)}">삭제</button>`:''}</span></div>
    <div class="title">${esc(x.name)}</div>
    <dl><dt>연락처</dt><dd><a href="tel:${esc(String(x.phone).replace(/[^\d+]/g,''))}">${esc(x.phone)}</a></dd>
    ${x.when?`<dt>참석</dt><dd>${esc(x.when)}</dd>`:''}${x.with?`<dt>동반</dt><dd>${esc(x.with)}</dd>`:''}${x.q?`<dt>궁금한 점</dt><dd>${esc(x.q)}</dd>`:''}</dl></li>`
@@ -85,6 +87,15 @@ async function load(){
   render(j);
  }catch(e){msg.textContent='불러오지 못했어요. 잠시 후 다시 열어 주세요.'}
 }
+list.addEventListener('click',async e=>{
+ const b=e.target.closest('button.del');if(!b)return;
+ if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='한 번 더 누르면 삭제';setTimeout(()=>{b.classList.remove('sure');b.textContent='삭제'},4000);return}
+ b.disabled=true;b.textContent='지우는 중…';err.textContent='';
+ try{const r=await fetch(API,{method:'POST',body:JSON.stringify({action:'del',pw,row:b.dataset.row,key:b.dataset.key})});const j=await r.json();
+  if(!j.ok)err.textContent=j.error==='bad'?'삭제 기능을 쓰려면 구글 스크립트를 새 버전으로 바꿔 주세요.':(j.error||'지우지 못했어요.');}
+ catch(x){err.textContent='지우지 못했어요. 잠시 후 다시 해 주세요.'}
+ load();
+});
 adm.onclick=()=>{if(pw){pw='';sessionStorage.removeItem('mpw');load()}else{pwf.classList.toggle('on');if(pwf.classList.contains('on'))pwf.pw.focus()}};
 pwf.onsubmit=e=>{e.preventDefault();pw=pwf.pw.value;if(!pw)return;sessionStorage.setItem('mpw',pw);pwf.reset();load()};
 load();
