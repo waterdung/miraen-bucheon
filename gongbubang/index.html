@@ -162,7 +162,7 @@ details p{margin:0 0 16px;color:var(--soft);font-size:15px}
 .contact .kick{color:var(--lime);justify-content:center}
 .contact h2{font-size:clamp(26px,5vw,42px);margin-bottom:10px}
 .contact p{color:#d3dcf0;margin:0 auto 24px;max-width:560px}
-.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:860px;margin:0 auto}
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:860px;margin:0 auto}
 .ways a{display:flex;flex-direction:column;justify-content:center;min-height:80px;background:#fff;color:#141d33;border-radius:18px;text-decoration:none;padding:12px;border-bottom:4px solid var(--lime);transition:transform .2s}
 .ways a:hover{transform:translateY(-3px)}
 .ways a b{font-size:17px}.ways a span{font-size:14px;color:#5a6479}
@@ -236,7 +236,7 @@ footer img{height:20px;display:block;margin:0 auto 8px;opacity:.9}
 </style>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js')</script>
 </head>
-<body>
+<body data-page="공부방">
 
 <nav class="top"><div class="wrap"><div class="logo"><img src="logo.png" alt="미래엔영어"><span>부천지사</span></div><a href="#contact">상담 신청</a></div></nav>
 <header class="hero">
@@ -358,13 +358,14 @@ footer img{height:20px;display:block;margin:0 auto 8px;opacity:.9}
   <div class="ways stag">
    <a href="tel:010-4366-1358" data-way="전화"><b>전화 상담</b><span>010-4366-1358</span></a>
    <a href="#contact" data-kakao="ggang0202"><b>카카오톡 상담</b><span>ID ggang0202 · 눌러서 복사</span></a>
-   <a href="https://docs.google.com/forms/d/e/1FAIpQLSeNtlajlDILY9jslftDrtU12WN3hEPgBxKUF7XRmt2KdHCOzg/viewform" target="_blank" rel="noopener"><b>사업설명회 신청서</b><span>참석 날짜와 궁금한 점 남기기</span></a>
+   <a href="sms:01043661358"><b>문자 상담</b><span>지사장 휴대폰으로 바로 문자</span></a>
+   <a href="#apply" data-apply><b>사업설명회 신청서</b><span>참석 날짜와 궁금한 점 남기기</span></a>
   </div>
   <div class="note" id="note" aria-live="polite"></div>
  </div>
 </section>
 
-<footer><img src="logo.png" alt="미래엔영어">미래엔영어 부천지사 · 부천시 원미구 삼작로 298 · 010-4366-1358</footer>
+<footer><img src="logo.png" alt="미래엔영어">미래엔영어 부천지사 · 부천시 원미구 삼작로 298 · 010-4366-1358<br><a href="../board/" style="color:inherit">사업설명회 신청 게시판</a></footer>
 
 
 
@@ -432,5 +433,7 @@ footer img{height:20px;display:block;margin:0 auto 8px;opacity:.9}
  }
 }
 </script>
+<script src="../config.js"></script>
+<script src="../apply.js"></script>
 </body>
 </html>

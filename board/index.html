@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사업설명회 신청 게시판 · 미래엔영어 부천지사</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="사업설명회 신청 게시판 · 미래엔영어 부천지사">
+<meta property="og:image" content="https://waterdung.github.io/miraen-bucheon/og.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fc,#0c1428);--card:light-dark(#fff,#16223f);--ink:light-dark(#141d33,#e9eef8);--soft:light-dark(#5a6479,#a8b3c9);--line:light-dark(#e2e8f2,#26345a);--pale:light-dark(#f4f7fc,#111c36);--lime:#afcb42;--limeink:#1b2a08;--deep:#152a5c;--hl:light-dark(#2c509e,#9fb8ef)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,-apple-system,sans-serif;word-break:keep-all}
+header{background:var(--deep);color:#fff;padding:22px 20px 26px}
+.wrap{max-width:720px;margin:0 auto}
+.logo{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:8px 14px;text-decoration:none}
+.logo img{height:24px}.logo span{color:#2c509e;font-weight:700;font-size:14px}
+h1{font-family:"Noto Serif KR",serif;font-size:24px;margin:18px 0 4px}
+header p{margin:0;color:#c8d2eb;font-size:14px}
+main{padding:18px 16px 60px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.tools .cnt{color:var(--soft);font-size:14px}
+button,.btn{font:inherit;font-weight:800;border:0;border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.go{background:var(--lime);color:var(--limeink)}
+.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+ul{list-style:none;margin:0;padding:0}
+li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:8px}
+li .top{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft)}
+li .title{font-weight:700;margin-top:2px}
+li .title .lock{color:var(--soft);font-weight:600}
+li dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0 0;font-size:15px}
+li dt{color:var(--soft)}li dd{margin:0;white-space:pre-wrap}
+li dd a{color:var(--hl)}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--hl);border:1px solid var(--line);border-radius:99px;padding:0 8px;margin-left:6px}
+.empty,.msg{color:var(--soft);text-align:center;padding:30px 10px}
+form.pw{display:none;gap:8px;margin:0 0 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+form.pw.on{display:flex}
+form.pw input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--pale);color:inherit}
+.err{color:#d4483b;font-size:14px;margin:-6px 0 12px;min-height:0}
+</style>
+</head>
+<body data-page="게시판">
+<header><div class="wrap">
+<a class="logo" href="../"><img src="../logo.png" alt="미래엔영어"><span>부천지사</span></a>
+<h1>사업설명회 신청 게시판</h1>
+<p>신청 내용은 비밀글로 보관되며, 지사장만 볼 수 있습니다.</p>
+</div></header>
+<main class="wrap">
+<div class="tools"><span class="cnt" id="cnt"></span>
+<span style="display:flex;gap:8px"><button class="ghost" id="admin" type="button">관리자 보기</button><a class="btn go" href="#" data-apply>신청하기</a></span></div>
+<form class="pw" id="pw"><input type="password" name="pw" placeholder="관리자 비밀번호" autocomplete="current-password"><button class="btn go" type="submit">열기</button></form>
+<div class="err" id="err" aria-live="polite"></div>
+<ul id="list"></ul>
+<p class="msg" id="msg">불러오는 중…</p>
+</main>
+<script src="../config.js"></script>
+<script src="../apply.js"></script>
+<script>
+(function(){
+const API=window.MIRAE_API,$=id=>document.getElementById(id);
+const list=$('list'),msg=$('msg'),err=$('err'),pwf=$('pw'),adm=$('admin');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let pw=sessionStorage.getItem('mpw')||'';
+function render(j){
+ const it=j.items||[];$('cnt').textContent='신청 '+it.length+'건';
+ msg.textContent=it.length?'':'아직 신청이 없어요.';
+ list.innerHTML=it.map(x=>j.admin?
+  `<li><div class="top"><span>${esc(x.t)}</span><span>${esc(x.page)}</span></div>
+   <div class="title">${esc(x.name)}</div>
+   <dl><dt>연락처</dt><dd><a href="tel:${esc(String(x.phone).replace(/[^\d+]/g,''))}">${esc(x.phone)}</a></dd>
+   ${x.when?`<dt>참석</dt><dd>${esc(x.when)}</dd>`:''}${x.with?`<dt>동반</dt><dd>${esc(x.with)}</dd>`:''}${x.q?`<dt>궁금한 점</dt><dd>${esc(x.q)}</dd>`:''}</dl></li>`
+  :`<li><div class="top"><span>${esc(x.t)}</span>${x.page?`<span class="tag">${esc(x.page)}</span>`:''}</div>
+   <div class="title">🔒 <span class="lock">비밀글입니다</span> · ${esc(x.name)} 원장님</div></li>`).join('');
+ adm.textContent=j.admin?'잠그기':'관리자 보기';
+}
+async function load(){
+ err.textContent='';
+ if(!API){msg.textContent='게시판을 준비하고 있어요.';return}
+ try{
+  const r=await fetch(API,{method:'POST',body:JSON.stringify({action:'list',pw})});const j=await r.json();
+  if(!j.ok){err.textContent=j.error||'불러오지 못했어요.';if(pw){pw='';sessionStorage.removeItem('mpw');pwf.classList.add('on')}return}
+  if(j.admin){pwf.classList.remove('on')}
+  render(j);
+ }catch(e){msg.textContent='불러오지 못했어요. 잠시 후 다시 열어 주세요.'}
+}
+adm.onclick=()=>{if(pw){pw='';sessionStorage.removeItem('mpw');load()}else{pwf.classList.toggle('on');if(pwf.classList.contains('on'))pwf.pw.focus()}};
+pwf.onsubmit=e=>{e.preventDefault();pw=pwf.pw.value;if(!pw)return;sessionStorage.setItem('mpw',pw);pwf.reset();load()};
+load();
+})();
+</script>
+</body>
+</html>
