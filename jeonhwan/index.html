@@ -233,6 +233,76 @@ footer img{height:20px;display:block;margin:0 auto 8px;opacity:.9}
 .js .hero .rv{transition-duration:1s}
 @media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.orb,.pic{transform:none!important}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+/* ===== preview: refined palette & type ===== */
+:root{--bg:light-dark(#fbfaf7,#0b1226);--ink:light-dark(#0f1a33,#eef1f8);--soft:light-dark(#5b6478,#a9b3c8);
+--deep:#0f1f45;--blue:#2c509e;--pale:light-dark(#f3f1ec,#111a33);--card:light-dark(#ffffff,#141f3c);--line:light-dark(#e7e3da,#24304f);
+--hl:light-dark(#24468f,#a7bdf0);--ease:cubic-bezier(.2,.7,.2,1)}
+body{font-size:17px;letter-spacing:-.005em}
+h1,h2,h3{letter-spacing:-.035em}
+h2{font-size:clamp(26px,5vw,40px);margin-bottom:24px}
+section{padding:clamp(56px,9vw,104px) 0}
+.kick{display:inline-flex;font-size:12.5px;letter-spacing:.08em;padding:6px 12px 6px 10px;border-radius:999px;background:light-dark(rgba(36,70,143,.07),rgba(167,189,240,.1));margin-bottom:14px}
+.kick::before{width:6px;height:6px;border-radius:50%}
+.road .kick,.contact .kick{background:rgba(255,255,255,.08)}
+.pains li,.case,.stat,.board{border-radius:20px;box-shadow:0 1px 0 rgba(15,26,51,.04),0 20px 40px -30px rgba(15,26,51,.35)}
+.pains li{transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.pains li:hover{transform:translateY(-3px)}
+.hero{background:radial-gradient(120% 80% at 80% 0%,#1d3a7a 0%,var(--deep) 55%)}
+.hero h1{letter-spacing:-.04em}
+.top{background:color-mix(in srgb,var(--bg) 86%,transparent)}
+a.btn{background:linear-gradient(180deg,#c3dc5c,#a9c43c);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 12px 28px -12px rgba(150,180,40,.9);letter-spacing:-.01em}
+a.btn::after{content:"";width:26px;height:26px;border-radius:50%;background:var(--limeink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c3dc5c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/14px no-repeat;margin-right:-12px;transition:transform .25s var(--ease)}
+a.btn:hover::after{transform:translateX(3px)}
+details:first-of-type{border-top:1px solid var(--ink)}
+
+/* ===== preview: CTA ===== */
+.contact{background:var(--bg);color:var(--ink);text-align:start;padding-bottom:clamp(56px,8vw,96px)}
+.contact .orb{display:none}
+.cta{position:relative;overflow:hidden;border-radius:28px;padding:clamp(28px,5vw,56px);color:#fff;
+ background:radial-gradient(90% 120% at 100% 0%,#2c509e 0%,transparent 60%),radial-gradient(60% 80% at 0% 100%,rgba(175,203,66,.28),transparent 70%),var(--deep);
+ box-shadow:0 40px 80px -40px rgba(15,31,69,.8)}
+.cta::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='1' cy='1' r='1' fill='%23ffffff' fill-opacity='.07'/%3E%3C/svg%3E");pointer-events:none}
+.cta>*{position:relative}
+.cta .kick{color:var(--lime)}
+.cta h2{color:#fff;font-size:clamp(28px,5.4vw,46px);margin:0 0 12px}
+.cta p{color:#d3dcf0;margin:0 0 26px;max-width:520px}
+.go-apply{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;max-width:520px;min-height:72px;padding:12px 12px 12px 26px;border-radius:20px;
+ background:linear-gradient(180deg,#c6df60,#a6c13a);color:var(--limeink);text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 18px 40px -16px rgba(175,203,66,.9);transition:transform .25s var(--ease)}
+.go-apply:hover{transform:translateY(-2px)}
+.go-apply:active{transform:scale(.985)}
+.go-apply b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.go-apply small{display:block;font-size:13px;font-weight:600;opacity:.75}
+.go-apply i{flex:none;width:48px;height:48px;border-radius:14px;background:var(--limeink);display:grid;place-items:center}
+.go-apply i svg{width:22px;height:22px;stroke:#c6df60;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--ease)}
+.go-apply:hover i svg{transform:translateX(3px)}
+.go-apply::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg)}
+.js .go-apply.in::after{animation:shine 3.2s 1s var(--ease) infinite}
+@keyframes shine{0%{left:-60%}35%,100%{left:130%}}
+.trust{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;margin:16px 0 0;padding:0;font-size:13.5px;color:#c9d3ea}
+.trust li::before{content:"✓";color:var(--lime);font-weight:800;margin-right:6px}
+.cta .ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:none;margin:28px 0 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.12)}
+.cta .ways a{min-height:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);color:#fff;border-radius:14px;padding:12px 14px;text-align:start}
+.cta .ways a:hover{background:rgba(255,255,255,.12);transform:none}
+.cta .ways a svg{flex:none;width:20px;height:20px;stroke:var(--lime);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cta .ways a b{font-size:15px;display:block}.cta .ways a span{font-size:12.5px;color:#b9c5e0;display:block}
+.cta .note{color:#d3dcf0}
+@media(max-width:640px){.cta{border-radius:24px;padding:28px 20px}.cta .ways{grid-template-columns:1fr}.go-apply b{font-size:18px}}
+
+/* ===== preview: footer ===== */
+footer.ft{background:#0a1633;color:#c3cce0;text-align:start;padding:56px 0 28px;font-size:14px}
+.ft .grid{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:32px}
+.ft .brand img{height:30px;margin:0 0 14px;background:#fff;border-radius:10px;padding:6px 10px;box-sizing:content-box;opacity:1}
+.ft .brand p{margin:0;font-family:"Noto Serif KR",serif;font-size:19px;color:#fff;line-height:1.45}
+.ft .brand small{display:block;margin-top:8px;color:#8f9bbb}
+.ft h4{margin:0 0 12px;font-size:12px;letter-spacing:.12em;color:var(--lime);font-weight:700}
+.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ft a{color:#e6ebf6;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
+.ft a:hover{border-color:currentColor}
+.ft .big a{font-family:"Noto Serif KR",serif;font-size:20px;color:#fff}
+.ft .bottom{margin-top:40px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:#7f8bab;font-size:12.5px}
+@media(max-width:860px){.ft .grid{grid-template-columns:1fr 1fr}.ft .brand{grid-column:1/-1}}
+@media(max-width:420px){.ft .grid{gap:26px 18px}}
 </style>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js')</script>
 </head>
@@ -350,22 +420,34 @@ footer img{height:20px;display:block;margin:0 auto 8px;opacity:.9}
 </section>
 
 <section class="contact" id="contact">
- <div class="orb" data-par=".2"></div>
  <div class="wrap">
-  <span class="kick rv">상담 신청</span>
-  <h2 class="rv">부담 없이, 이야기부터 나눠요</h2>
-  <p class="rv">상담을 받는다고 가맹을 해야 하는 것은 아닙니다. 지금 상황만 들려주셔도 충분합니다.</p>
-  <div class="ways stag">
-   <a href="tel:010-4366-1358" data-way="전화"><b>전화 상담</b><span>010-4366-1358</span></a>
-   <a href="#contact" data-kakao="ggang0202"><b>카카오톡 상담</b><span>ID ggang0202 · 눌러서 복사</span></a>
-   <a href="sms:01043661358"><b>문자 상담</b><span>지사장 휴대폰으로 바로 문자</span></a>
-   <a href="#apply" data-apply><b>사업설명회 신청서</b><span>참석 날짜와 궁금한 점 남기기</span></a>
+  <div class="cta rv">
+   <span class="kick">사업설명회 · 1:1 상담</span>
+   <h2>부담 없이,<br>이야기부터 나눠요</h2>
+   <p>상담을 받는다고 가맹을 해야 하는 것은 아닙니다. 지금 상황만 들려주셔도 충분합니다.</p>
+   <a class="go-apply rv" href="#apply" data-apply><span><b>사업설명회 신청하기</b><small>참석 날짜와 궁금한 점만 남겨 주세요</small></span><i><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+   <ul class="trust"><li>1분이면 작성 끝</li><li>지사장이 직접 연락</li><li>가맹 의무 없음</li></ul>
+   <div class="ways">
+    <a href="tel:010-4366-1358" data-way="전화"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><b>전화 상담</b><span>010-4366-1358</span></span></a>
+    <a href="sms:01043661358"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span><b>문자 상담</b><span>바로 문자 보내기</span></span></a>
+    <a href="#contact" data-kakao="ggang0202"><svg viewBox="0 0 24 24"><path d="M12 4C7 4 3 7.1 3 11c0 2.5 1.7 4.7 4.2 5.9L6.5 20l3.6-2.4c.6.1 1.2.1 1.9.1 5 0 9-3.1 9-7s-4-6.7-9-6.7z"/></svg><span><b>카카오톡</b><span>ID ggang0202 · 복사</span></span></a>
+   </div>
+   <div class="note" id="note" aria-live="polite"></div>
   </div>
-  <div class="note" id="note" aria-live="polite"></div>
  </div>
 </section>
 
-<footer><img src="logo.png" alt="미래엔영어">미래엔영어 부천지사 · 부천시 원미구 삼작로 298 · 010-4366-1358<br><a href="../board/" style="color:inherit">사업설명회 신청 게시판</a></footer>
+<footer class="ft">
+ <div class="wrap">
+  <div class="grid">
+   <div class="brand"><img src="logo.png" alt="미래엔영어"><p>원장님의<br>든든한 사업 파트너</p><small>미래엔영어 부천지사 · 지사장 신서은</small></div>
+   <div><h4>상담</h4><ul class="big"><li><a href="tel:010-4366-1358">010-4366-1358</a></li></ul><ul style="margin-top:8px"><li><a href="sms:01043661358">문자 보내기</a></li><li>카카오톡 ID ggang0202</li></ul></div>
+   <div><h4>찾아오시는 길</h4><ul><li>부천시 원미구 삼작로 298</li><li><a href="https://map.naver.com/p/search/%EB%B6%80%EC%B2%9C%EC%8B%9C%20%EC%9B%90%EB%AF%B8%EA%B5%AC%20%EC%82%BC%EC%9E%91%EB%A1%9C%20298" target="_blank" rel="noopener">네이버 지도에서 보기 ↗</a></li></ul></div>
+   <div><h4>바로가기</h4><ul><li><a href="../gongbubang/">공부방 원장님</a></li><li><a href="../jeonhwan/">학원 가맹 전환</a></li><li><a href="../sinkyu/">신규 창업</a></li><li><a href="../board/">신청 게시판</a></li></ul></div>
+  </div>
+  <div class="bottom"><span>© 2026 미래엔영어 부천지사</span><span>지사장 신서은 · 010-4366-1358</span></div>
+ </div>
+</footer>
 
 
 
