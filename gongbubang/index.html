@@ -303,6 +303,17 @@ footer.ft{background:#0a1633;color:#c3cce0;text-align:start;padding:56px 0 28px;
 .ft .bottom{margin-top:40px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:#7f8bab;font-size:12.5px}
 @media(max-width:860px){.ft .grid{grid-template-columns:1fr 1fr}.ft .brand{grid-column:1/-1}}
 @media(max-width:420px){.ft .grid{gap:26px 18px}}
+
+/* real case */
+.cases.one{display:block;max-width:820px;margin:0;padding:0;overflow:visible}
+.cases.one .case{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px 28px;align-items:center;padding:26px}
+.cases.one .ch{grid-column:1/-1}
+.cbig{background:var(--deep);color:#fff;border-radius:18px;padding:20px;text-align:center}
+.cbig b{display:block;font-family:"Noto Serif KR",serif;font-size:clamp(44px,10vw,64px);line-height:1.05;color:var(--lime)}
+.cbig span{font-size:14px;color:#c9d3ea}
+.cnav[hidden]{display:none!important}
+.cases.one td.ar{color:var(--soft);width:24px;padding:0}
+@media(max-width:760px){.cases.one .case{grid-template-columns:1fr;flex:none;padding:20px}}
 </style>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js')</script>
 </head>
@@ -396,10 +407,10 @@ footer.ft{background:#0a1633;color:#c3cce0;text-align:start;padding:56px 0 28px;
 
 <section style="padding-top:0">
  <div class="wrap">
-  <span class="kick rv">성공 사례 <span class="ph">예시 자리</span></span>
+  <span class="kick rv">성공 사례</span>
   <h2 class="rv">부천 원장님들의 변화</h2>
-  <div class="cases stag" id="cases"><article class="case"><div class="ch"><b>사례 1 · 공부방에서 학원으로</b><span>부천 OO동 · OO영어 원장님</span></div><table><thead><tr><th></th><th>전</th><th>후</th></tr></thead><tbody><tr><th>원생 수</th><td>OO</td><td class="to">OO</td></tr><tr><th>운영 형태</th><td>OO</td><td class="to">OO</td></tr><tr><th>월 매출</th><td>OO</td><td class="to">OO</td></tr></tbody></table><p class="quote">원장님 한마디가 들어갈 자리입니다.</p></article><article class="case"><div class="ch"><b>사례 2 · 공부방에서 학원으로</b><span>부천 OO동 · OO영어 원장님</span></div><table><thead><tr><th></th><th>전</th><th>후</th></tr></thead><tbody><tr><th>원생 수</th><td>OO</td><td class="to">OO</td></tr><tr><th>운영 형태</th><td>OO</td><td class="to">OO</td></tr><tr><th>월 매출</th><td>OO</td><td class="to">OO</td></tr></tbody></table><p class="quote">원장님 한마디가 들어갈 자리입니다.</p></article></div>
-  <div class="cnav"><button type="button" id="cprev" aria-label="이전 사례">←</button><button type="button" id="cnext" aria-label="다음 사례">→</button></div>
+  <div class="cases one stag" id="cases"><article class="case"><div class="ch"><b>공부방에서 학원으로</b><span>부천 중동 · 클레어점 심○현 원장님</span></div><div class="cbig"><b>3.4배</b><span>원생 15명에서 51명으로</span></div><table><thead><tr><th></th><th>전</th><th></th><th>후</th></tr></thead><tbody><tr><th>원생 수</th><td>15명</td><td class="ar">→</td><td class="to">51명</td></tr><tr><th>운영 형태</th><td>공부방</td><td class="ar">→</td><td class="to">학원</td></tr><tr><th>월 매출</th><td>200만 원</td><td class="ar">→</td><td class="to">1,000만 원</td></tr></tbody></table></article></div>
+  <div class="cnav" hidden><button type="button" id="cprev" aria-label="이전 사례">←</button><button type="button" id="cnext" aria-label="다음 사례">→</button></div>
  </div>
 </section>
 
